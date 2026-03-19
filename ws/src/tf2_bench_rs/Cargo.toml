@@ -20,10 +20,6 @@ name = "tf2_bench_online"
 path = "src/tf2_bench_online.rs"
 
 [[bin]]
-name = "tf2_bench_offline"
-path = "src/tf2_bench_offline.rs"
-
-[[bin]]
 name = "tf2_bench_offline_onepass"
 path = "src/tf2_bench_offline_onepass.rs"
 
