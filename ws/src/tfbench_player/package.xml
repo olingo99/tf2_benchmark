@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>tfbench_player</name>
+  <version>0.1.0</version>
+  <description>Plays tfbench JSON TF2 datasets by publishing /tf_static and /tf (optionally /clock).</description>
+
+  <maintainer email="you@todo.todo">you</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>tf2_ros</depend>
+  <depend>geometry_msgs</depend>
+  <depend>tf2_msgs</depend>
+  <depend>rosgraph_msgs</depend>
+
+  <!-- System dependency (rosdep usually resolves this on Ubuntu) -->
+  <depend>nlohmann-json3-dev</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

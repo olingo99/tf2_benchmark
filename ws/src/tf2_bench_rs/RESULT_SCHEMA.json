@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/tf2_bench_result_v1.schema.json",
+  "title": "TF2 Benchmark Result V1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "benchmark",
+    "implementation",
+    "inputs",
+    "workload_timing",
+    "preload",
+    "warmup",
+    "lookup",
+    "memory_kb",
+    "cpu"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "tf2_bench_result_v1"
+    },
+    "benchmark": {
+      "type": "object",
+      "required": ["name", "mode", "timing_scope", "latency_sample"],
+      "properties": {
+        "name": {"type": "string"},
+        "mode": {"enum": ["offline", "online"]},
+        "timing_scope": {"type": "string"},
+        "latency_sample": {"type": "string"}
+      }
+    },
+    "implementation": {
+      "type": "object",
+      "required": ["name", "language"],
+      "properties": {
+        "name": {"type": "string"},
+        "language": {"type": "string"}
+      }
+    },
+    "inputs": {
+      "type": "object",
+      "required": ["queries_path", "frames_path", "query_count", "frame_count"],
+      "properties": {
+        "queries_path": {"type": "string"},
+        "frames_path": {"type": "string"},
+        "query_file_version": {"type": ["string", "null"]},
+        "frame_file_version": {"type": ["string", "null"]},
+        "query_count": {"type": "integer", "minimum": 0},
+        "frame_count": {"type": "integer", "minimum": 0}
+      }
+    },
+    "workload_timing": {
+      "type": "object",
+      "required": ["start_ns", "duration_ns", "end_ns_exclusive"],
+      "properties": {
+        "start_ns": {"type": "integer"},
+        "duration_ns": {"type": "integer"},
+        "end_ns_exclusive": {"type": "integer"}
+      }
+    },
+    "preload": {
+      "type": "object",
+      "required": ["static_transform_count", "dynamic_transform_count", "total_transform_count"],
+      "properties": {
+        "static_transform_count": {"type": "integer", "minimum": 0},
+        "dynamic_transform_count": {"type": "integer", "minimum": 0},
+        "total_transform_count": {"type": "integer", "minimum": 0}
+      }
+    },
+    "warmup": {
+      "type": "object",
+      "required": ["warmup_queries", "warmup_elapsed_ns"],
+      "properties": {
+        "warmup_queries": {"type": "integer", "minimum": 0},
+        "warmup_elapsed_ns": {"type": "integer", "minimum": 0}
+      }
+    },
+    "lookup": {
+      "type": "object",
+      "required": [
+        "attempts",
+        "successes",
+        "errors",
+        "attempts_qps",
+        "success_qps",
+        "timed_elapsed_ns",
+        "timed_elapsed_s",
+        "latency_ns"
+      ],
+      "properties": {
+        "attempts": {"type": "integer", "minimum": 0},
+        "successes": {"type": "integer", "minimum": 0},
+        "errors": {"type": "integer", "minimum": 0},
+        "attempts_qps": {"type": "number", "minimum": 0},
+        "success_qps": {"type": "number", "minimum": 0},
+        "timed_elapsed_ns": {"type": "integer", "minimum": 0},
+        "timed_elapsed_s": {"type": "number", "minimum": 0},
+        "latency_ns": {
+          "type": "object",
+          "required": ["count", "min", "max", "mean", "stddev", "p50", "p95", "p99"],
+          "properties": {
+            "count": {"type": "integer", "minimum": 0},
+            "min": {"type": ["integer", "null"], "minimum": 0},
+            "max": {"type": ["integer", "null"], "minimum": 0},
+            "mean": {"type": ["number", "null"], "minimum": 0},
+            "stddev": {"type": ["number", "null"], "minimum": 0},
+            "p50": {"type": ["integer", "null"], "minimum": 0},
+            "p95": {"type": ["integer", "null"], "minimum": 0},
+            "p99": {"type": ["integer", "null"], "minimum": 0}
+          }
+        }
+      }
+    },
+    "memory_kb": {
+      "type": "object",
+      "required": ["before", "after", "delta_rss_kb", "peak_rss_kb"],
+      "properties": {
+        "before": {"type": "object"},
+        "after": {"type": "object"},
+        "delta_rss_kb": {"type": ["integer", "null"]},
+        "peak_rss_kb": {"type": ["integer", "null"], "minimum": 0}
+      }
+    },
+    "cpu": {
+      "type": "object",
+      "required": ["measured", "note"],
+      "properties": {
+        "measured": {"type": "boolean"},
+        "note": {"type": "string"}
+      }
+    }
+  }
+}

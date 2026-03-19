@@ -1,0 +1,55 @@
+[package]
+name = "tf2_bench_rs"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+rclrs = "0.7"
+std_msgs = "*"
+sensor_msgs = "*"
+geometry_msgs = "*"
+tf2_rs = {path = "../tf2_rs"}
+tf2_msgs = "*"
+rosgraph_msgs = "*"
+builtin_interfaces = "*"
+serde_json = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+
+[[bin]]
+name = "tf2_bench_online"
+path = "src/tf2_bench_online.rs"
+
+[[bin]]
+name = "tf2_bench_offline"
+path = "src/tf2_bench_offline.rs"
+
+[[bin]]
+name = "tf2_bench_offline_onepass"
+path = "src/tf2_bench_offline_onepass.rs"
+
+
+[[bin]]
+name = "tf2_bench_rs_static_compare"
+path = "src/tf2_bench_static_compare.rs"
+
+[[bin]]
+name = "tf2_bench_rs_ingest_compare"
+path = "src/tf2_bench_ingest_compare.rs"
+
+[[bin]]
+name = "tf2_bench_online_compare"
+path = "src/tf2_bench_online_compare.rs"
+
+[[bin]]
+name = "tf2_bench_rs_topic_static_compare"
+path = "src/tf2_bench_topic_static_compare.rs"
+
+[profile.dev]
+opt-level = 3
+debug-assertions = false
+overflow-checks = false
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
